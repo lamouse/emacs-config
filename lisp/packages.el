@@ -1,10 +1,14 @@
 ;;; packages.el --- package configure  -*- lexical-binding: t -*-
 ;;; Commentary:
 ;;; Code:
-(setq package-archives '(("gnu"    . "https://mirrors.zju.edu.cn/elpa/gnu/")
-                         ("nongnu" . "https://mirrors.zju.edu.cn/elpa/nongnu/")
-                         ("melpa"  . "https://mirrors.zju.edu.cn/elpa/melpa/")))
+					;(setq package-archives '(("gnu"    . "https://mirrors.zju.edu.cn/elpa/gnu/")
+					;                         ("nongnu" . "https://mirrors.zju.edu.cn/elpa/nongnu/")
+					;                         ("melpa"  . "https://mirrors.zju.edu.cn/elpa/melpa/")))
 
+(setq package-archives
+      '(("gnu" . "https://elpa.gnu.org/packages/")
+        ("melpa" . "https://melpa.org/packages/")
+        ("nongnu" . "https://elpa.nongnu.org/nongnu/")))
 (setq package-check-signature nil);;解决个别时候签名校验失败的问题
 
 
