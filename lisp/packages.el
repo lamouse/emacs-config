@@ -1,6 +1,6 @@
-;;; -*- lexical-binding: t -*-
-;;; packages.el --
-
+;;; packages.el --- package configure  -*- lexical-binding: t -*-
+;;; Commentary:
+;;; Code:
 (setq package-archives '(("gnu"    . "https://mirrors.zju.edu.cn/elpa/gnu/")
                          ("nongnu" . "https://mirrors.zju.edu.cn/elpa/nongnu/")
                          ("melpa"  . "https://mirrors.zju.edu.cn/elpa/melpa/")))
@@ -31,3 +31,4 @@
 (setq use-package-verbose t)
 
 (provide 'packages)
+;;; packages.el ends here

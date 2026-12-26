@@ -1,5 +1,6 @@
-;;; -*- lexical-binding: t -*-
-;;; edit.el ---编辑相关插件
+;;; edit.el --- edit plugins  -*- lexical-binding: t -*-
+;;; Commentary:
+;;; Code:
 
 (use-package hungry-delete
   :bind (("C-c DEL" . hungry-delete-backward))
@@ -49,3 +50,4 @@
 	swiper-include-line-number-in-search t))
 
 (provide 'edit)
+;;; edit.el ends here

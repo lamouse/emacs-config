@@ -11,6 +11,7 @@
 (require 'config)
 (require 'ui)
 (require 'packages)
+(require 'lsp)
 
 (require 'benchmark)
 (require 'theme)

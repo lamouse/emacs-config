@@ -1,24 +1,12 @@
-;;; -*- lexical-binding: t -*-
-;;; tool.el --一些工具配置
+;;; tool.el --- some tool  -*- lexical-binding: t -*-
+;;; Commentary:
+;;; Code:
 
 ;; Settings for which-key - suggest next key
 (use-package which-key
   :defer nil
   :diminish
   :init (which-key-mode))
-
-(use-package corfu
-  :ensure t
-  :demand t
-  :init
-  (setq tab-always-indent 'complete)
-  :config
-  ;; 输入时自动弹出补全；不想要可以删掉这一行
-  (setq corfu-auto t
-        corfu-auto-prefix 2
-        corfu-auto-delay 0.2)
-
-  (global-corfu-mode 1))
 
 (use-package cape
   :ensure t
@@ -52,4 +40,4 @@
   (dashboard-setup-startup-hook))
 
 (provide 'tool)
-
+;;; tool.el ends here

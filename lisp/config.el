@@ -37,5 +37,6 @@
 (global-auto-revert-mode t)
 (electric-pair-mode t)
 (show-paren-mode t)
+
 (provide 'config)
 ;;; config.el ends here
