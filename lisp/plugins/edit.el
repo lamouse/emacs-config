@@ -10,44 +10,42 @@
   :bind(("<M-up>" . drag-stuff-up)
 	("<M-down>" . drag-stuff-down)))
 
-(use-package ivy
+(use-package orderless
   :ensure t
-  :defer 1
-  :demand t
-  :hook (after-init . ivy-mode)
-  :config
-  (ivy-mode 1)
-  (setq ivy-use-virtual-buffers t
-        ivy-initial-inputs-alist nil
-        ivy-count-format "%d/%d "
-        enable-recursive-minibuffers t
-        ivy-re-builders-alist
-        '((t . ivy--regex-ignore-order))))
+  :custom
+  (completion-styles '(orderless basic))
+  (completion-category-overrides '((file (styles basic partial-completion)))))
 
-(use-package ivy-posframe
+;; 增强指令：Consult (这是 Telescope 的核心替代品)
+(use-package consult
   :ensure t
-  :after ivy
-  :config
-  (ivy-posframe-mode 1))
+  :bind (;; 类似 Telescope 的 live_grep
+         ("M-s g" . consult-ripgrep)
+         ;; 类似 Telescope 的 find_files (配合 project.el)
+         ("C-x p f" . project-find-file)
+         ;; 类似 Telescope 的 buffers
+         ("C-x b" . consult-buffer)
+         ;; 类似 Telescope 的 current_buffer_fuzzy_find
+         ("M-s l" . consult-line))
+  :hook (completion-list-mode . consult-preview-at-point-mode))
 
-(use-package counsel
+;; 侧边注释：Marginalia (在搜索结果旁边显示文件大小、日期等)
+(use-package marginalia
   :ensure t
-  :after ivy
-  :bind
-  (("M-x" . counsel-M-x)
-   ("C-x C-f" . counsel-find-file)
-   ("C-c f" . counsel-recentf)
-   ("C-c g" . counsel-git)))
+  :init
+  (marginalia-mode))
 
-(use-package swiper
+(use-package avy
   :ensure t
-  :after ivy
-  :bind
-  (("C-s" . swiper-isearch)
-   ("C-r" . swiper-isearch-backward))
+  :bind (("M-j" . avy-goto-char-timer)    ; 类似 flash.nvim 的搜索模式
+         ("C-:" . avy-goto-char)          ; 跳转到指定字符
+         ("M-g f" . avy-goto-line))       ; 跳转到行
   :config
-  (setq swiper-action-recenter t
-	swiper-include-line-number-in-search t))
+  ;; 设置等待时间（毫秒），超时后自动开始跳转
+  (setq avy-timeout-seconds 0.3)
+  ;; 让标签显示在字符中心，更醒目
+  (setq avy-position 'at-full))
+
 
 (provide 'edit)
 ;;; edit.el ends here

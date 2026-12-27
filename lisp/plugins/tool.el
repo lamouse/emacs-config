@@ -34,10 +34,10 @@
 
 (use-package crux)
 
-(use-package dashboard
+(use-package treemacs
   :ensure t
-  :config
-  (dashboard-setup-startup-hook))
+  :bind
+  ("C-x t t" . treemacs))
 
 (provide 'tool)
 ;;; tool.el ends here

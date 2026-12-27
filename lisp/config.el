@@ -17,6 +17,17 @@
 ;; 不生成锁文件
 (setq create-lockfiles nil)
 
+;; ----------------------------------------------------------------------------
+;; 3. 性能与编码增强
+;; ----------------------------------------------------------------------------
+;; 优化文件读写性能
+(setq file-name-handler-alist nil)
+
+;; 禁止压缩字体缓存（大幅提升含中文字符页面的滚动顺畅度）
+(setq inhibit-compacting-font-caches t)
+
+;; 设置渲染延迟，减少输入时的微卡顿
+(setq idle-update-delay 1.0)
 
 (prefer-coding-system 'utf-8)
 (set-default-coding-systems 'utf-8)
