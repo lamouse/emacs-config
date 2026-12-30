@@ -27,7 +27,7 @@
           "--all-scopes-completion"
           "--background-index"
           "--completion-style=detailed"
-          "-j=4"
+          "-j=16"
           "--experimental-modules-support"
           "--log=info"
           "--enable-config"
@@ -38,7 +38,7 @@
   :init
   (setq tab-always-indent 'complete)
   :config
-  ;; 输入时自动弹出补全；不想要可以删掉这一行
+  ;;                     
   (setq corfu-auto t
         corfu-auto-prefix 2
         corfu-auto-delay 0.1)
@@ -52,7 +52,7 @@
   (setf (alist-get 'go-ts-mode apheleia-mode-alist) 'goimports)
   (push '(go-ts-mode . gofmt) apheleia-mode-alist)
   (push '(go-mode . gofmt) apheleia-mode-alist)
-  (push '(c++-ts-mode . clang-format) apheleia-mode-alist)
+  (push '(c++-mode . clang-format) apheleia-mode-alist)
   (push '(c++-ts-mode . clang-format) apheleia-mode-alist)
   (push '(rust-mode . rustfmt) apheleia-mode-alist)
   (push '(rust-ts-mode . rustfmt) apheleia-mode-alist))

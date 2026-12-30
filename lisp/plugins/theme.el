@@ -3,12 +3,12 @@
 ;;; Code:
 
 (use-package gruvbox-theme
-    :init(load-theme 'gruvbox-dark-soft t))
+  :init(load-theme 'gruvbox-dark-soft t))
 
 (use-package nerd-icons
-    :ensure t
-    :config
-    (setq nerd-icons-font-family  "MesloLGS Nerd Font Mono"))
+  :ensure t
+  :config
+  (setq nerd-icons-font-family  "MesloLGS Nerd Font Mono"))
 
 (use-package doom-modeline
   :ensure t
@@ -24,6 +24,14 @@
   (doom-modeline-time nil)
   (doom-modeline-vcs-max-length 24))
 
+(use-package smart-mode-line
+  :ensure t
+  :init (sml/setup))
+
+(use-package good-scroll
+  :ensure t
+  :if window-system     ; 在图形化界面时才使用这个插件
+  :init (good-scroll-mode))
 
 (provide 'theme)
 ;;; theme.el ends here

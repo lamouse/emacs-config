@@ -46,6 +46,14 @@
   ;; 让标签显示在字符中心，更醒目
   (setq avy-position 'at-full))
 
+(use-package tiny
+  :ensure t
+  :bind
+  ("C-;" . tiny-expand))
+
+(use-package rainbow-delimiters
+  :ensure t
+  :hook (prog-mode . rainbow-delimiters-mode))
 
 (provide 'edit)
 ;;; edit.el ends here
